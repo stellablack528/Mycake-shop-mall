@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#A1C4FD"/>
+      <stop offset="100%" style="stop-color:#C2E9FB"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="url(#g2)"/>
+  <!-- Cake slice -->
+  <rect x="28" y="48" width="44" height="22" rx="2" fill="#fff" opacity="0.9"/>
+  <rect x="28" y="48" width="44" height="8" rx="2" fill="#FFD1D1"/>
+  <circle cx="38" cy="59" r="3" fill="#FF6B6B"/>
+  <circle cx="50" cy="59" r="3" fill="#A1C4FD"/>
+  <circle cx="62" cy="59" r="3" fill="#FFD700"/>
+  <!-- Cherry on top -->
+  <circle cx="50" cy="42" r="8" fill="#FF4444"/>
+  <circle cx="48" cy="40" r="2" fill="#fff" opacity="0.6"/>
+</svg>
