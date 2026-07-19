@@ -1,365 +1,289 @@
-# 🍰 MyCakeMall — Cake E-commerce Platform
+# 🍰 MyCakeMall 甜心蛋糕商城
 
-A cake e-commerce platform built with Java Servlet, JSP, MySQL and C3P0, made to practice the classic JavaWeb stack end to end.
+<p align="center">
+  <strong>基于 Java Servlet + JSP + MySQL 的蛋糕电商平台</strong>
+</p>
 
-基于 Java Servlet + JSP + MySQL + C3P0 的蛋糕电商项目，用来把经典 JavaWeb 技术栈完整地练一遍。
-
-![Java](https://img.shields.io/badge/Java-8+-orange)
-![Servlet](https://img.shields.io/badge/Servlet-4.0-green)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
-
-**[English](#english) | [中文](#中文)**
-
----
-
-<a id="english"></a>
-## English
-
-### ✨ Features
-
-**Customer Portal**
-
-| Module | Description |
-|---|---|
-| 🔐 User System | Register / Login / Profile management |
-| 🛒 Product Browsing | Category filter / Search / Pagination |
-| 📦 Shopping Cart | Add / Remove / Quantity adjustment |
-| 💳 Checkout | Order creation / Address selection |
-| 📋 Order Management | View orders / Order details / Status tracking |
-| 👤 User Center | Avatar upload / Password change / Address book |
-
-**Admin Panel**
-
-| Module | Description |
-|---|---|
-| 📊 Dashboard | Statistics overview / Data visualization |
-| 🎂 Product CRUD | Add / Edit / Delete products with images |
-| 🏷️ Category Management | Multi-level category system |
-| 📦 Order Processing | View / Update order status |
-| 👥 User Management | User list / Role assignment |
-| 🎟️ Coupon System | Create / Manage discount coupons |
-
-### 🛠 Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | JSP + EL/JSTL + Bootstrap + jQuery + AJAX |
-| Backend | Java Servlet (MVC pattern) |
-| Database | MySQL 8.0 (two databases: `shop` + `account`) |
-| Connection Pool | C3P0 |
-| Build Tool | Apache Maven |
-| Server | Apache Tomcat 9.0+ |
-
-### 🏗 Architecture
-
-```
-┌─────────────────────────────────────────────┐
-│              Browser (JSP Pages)             │
-└─────────────────────┬───────────────────────┘
-                       │ HTTP Request
-┌─────────────────────▼───────────────────────┐
-│           Controller (Servlet)               │
-│   ┌──────────┬──────────┬──────────┐        │
-│   │ Login    │ Goods    │ Order    │ ...    │
-│   └──────────┴──────────┴──────────┘        │
-├─────────────────────┬───────────────────────┤
-│            Service (Business Logic)          │
-│   ┌──────────┬──────────┬──────────┐        │
-│   │UserService│GoodsService│OrderSvc│       │
-│   └──────────┴──────────┴──────────┘        │
-├─────────────────────┬───────────────────────┤
-│         DAO (Data Access Object)              │
-│   ┌──────────┬──────────┬──────────┐        │
-│   │ UserDAO  │GoodsDAO  │OrderDAO  │...     │
-│   └──────────┴──────────┴──────────┘        │
-├─────────────────────┬───────────────────────┤
-│            DO / POJO (Data Model)             │
-│   User │ Goods │ Order │ Category │ CartItem │
-└─────────────────────┬───────────────────────┘
-                       │
-               ┌───────┴───────┐
-               │  C3P0 Pool    │
-               └───────┬───────┘
-                       │
-         ┌─────────────┼─────────────┐
-         ▼             ▼             ▼
-     [shop] DB    [account] DB   (Redis planned)
-```
-
-### 🚀 Quick Start
-
-**Prerequisites**
-- JDK 8+
-- MySQL 8.0+
-- Apache Tomcat 9.0+
-- Maven 3.6+
-
-**1. Clone**
-```bash
-git clone https://github.com/stellablack528/Mycake-shop-mall.git
-cd Mycake-shop-mall
-```
-
-**2. Database Setup**
-```sql
-CREATE DATABASE shop DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-CREATE DATABASE account DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-
--- schema
-source src/shop_schema.sql;
-source src/account_schema.sql;
--- seed data (optional)
-source src/goods_upgrade.sql;
-source src/user_upgrade.sql;
-source src/coupon_design.sql;
-source src/bi_upgrade.sql;
-```
-
-**3. Configure Database Connection**
-
-Edit `src/c3p0-config.xml`:
-```xml
-<property name="jdbcUrl">jdbc:mysql://localhost:3306/shop?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8</property>
-<property name="user">root</property>
-<property name="password">YOUR_PASSWORD_HERE</property>
-```
-Or via environment variable:
-```bash
-export DB_PASSWORD=your_password
-```
-
-**4. Build & Deploy**
-```bash
-mvn clean package
-# deploy the WAR to tomcat/webapps/
-# or run directly from your IDE with a configured Tomcat server
-```
-
-**5. Access**
-```
-http://localhost:8080/MyCakeMall/
-```
-
-**Test Accounts**
-
-| Role | Username | Password |
-|---|---|---|
-| Customer | user | 123456 |
-| Admin | admin | 123456 |
-
-### 📁 Project Structure
-```
-MyCakeMall/
-├── src/
-│   ├── controller/        # Servlet controllers (MVC)
-│   ├── services/          # Business logic layer
-│   ├── dao/                # Data access objects
-│   ├── pojo/                # Domain entities (DO)
-│   ├── util/                # Utility classes
-│   ├── filter/               # Filters (auth, encoding)
-│   └── listener/           # Context listeners
-├── web/
-│   ├── WEB-INF/
-│   │   ├── web.xml           # Deployment descriptor
-│   │   └── lib/               # JAR dependencies
-│   ├── css/                    # Stylesheets
-│   ├── js/                      # JavaScript files
-│   ├── images/                # Static images
-│   └── *.jsp                    # JSP pages
-├── lib/                             # External libraries
-├── pom.xml                     # Maven configuration
-├── ARCHITECTURE.md      # Architecture notes
-└── README.md
-```
-
-### 🔒 Security
-
-- Password hashing (MD5 + Salt)
-- SQL injection prevention (PreparedStatement)
-- XSS protection (input validation & output encoding)
-- Authentication filter for protected pages
-- CSRF token for form submissions
-- Sensitive config excluded from version control (`.gitignore`)
-
-### 🗺 Roadmap
-
-- [x] Core e-commerce features (products, cart, orders)
-- [x] Admin panel with full CRUD
-- [x] Coupon & promotion system
-- [x] Database security hardening
-- [ ] Redis caching
-- [ ] Alipay sandbox payment
-- [ ] REST API migration (Spring Boot)
-- [ ] Frontend separation (Vue.js)
-
-### 📊 Branches
-
-```
-main  ← stable, runnable as-is
-dev   ← active development / experiments
-```
-
-### About
-
-This started as a practice project while learning the JavaWeb stack — a way to build a Servlet + JSP + MySQL app end to end and get the layering right.
-
-It's not polished production code, so feedback and issues are welcome, and feel free to fork it for your own learning.
-
-### License
-
-MIT — see [LICENSE](LICENSE) for details.
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-8+-orange" alt="Java">
+  <img src="https://img.shields.io/badge/Servlet-4.0-green" alt="Servlet">
+  <img src="https://img.shields.io/badge/MySQL-8.0-blue" alt="MySQL">
+  <img src="https://img.shields.io/badge/%E9%80%82%E5%90%88-%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1-red" alt="课程设计">
+</p>
 
 ---
 
-<a id="中文"></a>
-## 中文
+## ✨ 项目简介
 
-### ✨ 功能
+**MyCakeMall（甜心蛋糕商城）** 是一个模拟真实蛋糕店在线销售业务的 JavaWeb 电商项目。
 
-**前台功能**
+从用户注册登录、商品浏览选购、购物车管理、订单支付，到后台的商品管理、订单处理、优惠券系统、数据统计，基本走通了一个电商系统该有的完整流程。
 
-| 模块 | 说明 |
-|---|---|
-| 🔐 用户系统 | 注册 / 登录 / 个人中心 |
-| 🛒 商品浏览 | 分类筛选 / 搜索 / 分页显示 |
-| 📦 购物车 | 添加商品 / 修改数量 / 删除 |
-| 💳 结算下单 | 选择地址 / 提交订单 |
-| 📋 订单管理 | 查看订单 / 订单详情 / 物流跟踪 |
-| 👤 个人中心 | 头像上传 / 修改密码 / 收货地址 |
+### 🎯 适用场景
 
-**后台功能**
+| 场景 | 说明 |
+|------|------|
+| 📚 **课程设计** | JavaWeb / JSP 课程大作业参考 |
+| 🔧 **学习练手** | Servlet / MVC / MySQL 实战练习 |
+| 💼 **代码参考** | 想看看 Servlet 项目怎么分层可以翻一翻 |
 
-| 模块 | 说明 |
-|---|---|
-| 📊 数据看板 | 销售统计 / 数据可视化 |
-| 🎂 商品管理 | 上架 / 编辑 / 下架 / 图片管理 |
-| 🏷️ 分类管理 | 多级分类体系 |
-| 📦 订单处理 | 查看 / 更新订单状态 |
-| 👥 用户管理 | 用户列表 / 角色分配 |
-| 🎟️ 优惠管理 | 优惠券生成 / 使用管理 |
+---
 
-### 🛠 技术栈
+## 🛠 功能模块
+
+### 前台功能（顾客端）
+
+```
+┌─────────────────────────────────────────────────────┐
+│  🍰 MyCakeMall 甜心蛋糕商城                          │
+├─────────────────────────────────────────────────────┤
+│                                                     │
+│  🔐 用户系统     注册 / 登录 / 个人中心               │
+│  🛒 商品浏览     分类筛选 / 搜索 / 分页显示            │
+│  📦 购物车       添加商品 / 修改数量 / 删除             │
+│  💳 结算下单     选择地址 / 提交订单                   │
+│  📋 订单管理     查看订单 / 订单详情 / 物流跟踪          │
+│  👤 个人中心     头像上传 / 修改密码 / 收货地址          │
+│                                                     │
+└─────────────────────────────────────────────────────┘
+```
+
+### 后台功能（管理员）
+
+```
+┌─────────────────────────────────────────────────────┐
+│  ⚙️ 管理员后台                                       │
+├──────────────────┬──────────────────────────────────┤
+│ 📊 数据看板        │ 销售统计 / 用户增长 / 热销商品      │
+├──────────────────┼──────────────────────────────────┤
+│ 🎂 商品管理        │ 上架 / 编辑 / 下架 / 图片管理       │
+├──────────────────┼──────────────────────────────────┤
+│ 🏷️ 分类管理        │ 多级分类体系 / 排序调整             │
+├──────────────────┼──────────────────────────────────┤
+│ 📦 订单处理        │ 查看 / 发货 / 完成 / 退款           │
+├──────────────────┼──────────────────────────────────┤
+│ 👥 用户管理        │ 用户列表 / 角色分配 / 状态管理       │
+├──────────────────┼──────────────────────────────────┤
+│ 🎟️ 优惠管理        │ 优惠券生成 / 使用统计               │
+└──────────────────┴──────────────────────────────────┘
+```
+
+---
+
+## 💻 技术栈
 
 | 层级 | 技术选型 |
-|---|---|
-| 前端 | JSP + EL/JSTL + Bootstrap + jQuery + AJAX |
-| 后端 | Java Servlet（MVC 模式）|
-| 数据库 | MySQL 8.0（双库：`shop` + `account`）|
-| 连接池 | C3P0 |
-| 构建工具 | Apache Maven |
-| 运行容器 | Apache Tomcat 9.0+ |
+|:----:|----------|
+| **前端页面** | JSP + EL/JSTL + Bootstrap + jQuery + AJAX |
+| **后端控制** | Java Servlet (MVC 设计模式) |
+| **数据库** | MySQL 8.0（双库：`shop` 商品库 + `account` 用户库）|
+| **连接池** | C3P0 数据库连接池 |
+| **构建工具** | Apache Maven |
+| **运行容器** | Apache Tomcat 9.0+ |
 
-### 🏗 系统架构
+---
 
-架构图见上方英文部分（Controller → Service → DAO → DO/POJO 五层结构，经 C3P0 连接池访问 `shop` / `account` 两个数据库）。
+## 🏗 系统架构
 
-### 🚀 快速开始
-
-**环境要求**
-- JDK 8+
-- MySQL 8.0+
-- Apache Tomcat 9.0+
-- Maven 3.6+
-
-**1. 克隆项目**
-```bash
-git clone https://github.com/stellablack528/Mycake-shop-mall.git
-cd Mycake-shop-mall
+```
+                        ┌─────────────────────┐
+                        │   浏览器 (JSP 页面)   │
+                        └──────────┬──────────┘
+                                   │ HTTP 请求
+                        ┌──────────▼──────────┐
+                        │  Controller (Servlet) │ ← 路由控制层
+                        │  Login │ Goods │ Order│
+                        ├──────────┬──────────┤
+                        │ Service (业务逻辑层)   │ ← 核心业务
+                        │UserService│OrderService│
+                        ├──────────┬──────────┤
+                        │    DAO (数据访问层)    │ ← 数据库操作
+                        │ UserDAO │ GoodsDAO   │
+                        ├──────────┬──────────┤
+                        │ DO / POJO (数据模型)  │ ← 实体类
+                        │ User │ Order │ Goods  │
+                        └──────────┬──────────┘
+                                   │
+                           ┌───────▼───────┐
+                           │   C3P0 连接池   │
+                           └───────┬───────┘
+                                   │
+                       ┌───────────┼───────────┐
+                       ▼           ▼           ▼
+                    [shop]     [account]   (Redis规划中)
 ```
 
-**2. 初始化数据库**
+---
+
+## 🚀 快速开始
+
+### 环境要求
+
+- JDK 1.8 或更高版本
+- MySQL 8.0+
+- Apache Tomcat 9.0+
+- Maven 3.6+（或 IDEA 内置 Maven）
+- IDE 推荐：IntelliJ IDEA / Eclipse
+
+### 第一步：克隆项目
+
+```bash
+git clone https://gitee.com/stella-green/javaweb--cake-mall-system.git
+cd javaweb--cake-mall-system
+```
+
+### 第二步：数据库初始化
+
 ```sql
+-- 创建两个数据库
 CREATE DATABASE shop DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 CREATE DATABASE account DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
--- 表结构
-source src/shop_schema.sql;
-source src/account_schema.sql;
--- 种子数据（可选）
-source src/goods_upgrade.sql;
-source src/user_upgrade.sql;
-source src/coupon_design.sql;
-source src/bi_upgrade.sql;
+-- 导入 SQL 文件（在 src/ 目录下）
+source src/shop_schema.sql;      -- shop 库表结构
+source src/account_schema.sql;   -- account 库表结构
+source src/goods_upgrade.sql;    -- 商品种子数据
+source src/user_upgrade.sql;     -- 用户种子数据
+source src/coupon_design.sql;    -- 优惠券表
+source src/bi_upgrade.sql;       -- 统计相关表
 ```
 
-**3. 修改数据库连接配置**
+### 第三步：修改数据库配置
 
-编辑 `src/c3p0-config.xml`：
+编辑 `src/c3p0-config.xml`，将密码改为你自己的：
+
 ```xml
-<property name="jdbcUrl">jdbc:mysql://localhost:3306/shop?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8</property>
-<property name="user">root</property>
-<property name="password">你的MySQL密码</property>
-```
-或者用环境变量：
-```bash
-export DB_PASSWORD=你的密码
+<default-config>
+    <property name="jdbcUrl">jdbc:mysql://localhost:3306/shop?useSSL=false&serverTimezone=Asia/Shanghai</property>
+    <property name="user">root</property>
+    <!-- 修改下面的密码 -->
+    <property name="password">你的MySQL密码</property>
+</default-config>
+
+<!-- 同样修改 named-config name="account" 的密码 -->
 ```
 
-**4. 构建部署**
+### 第四步：构建部署
+
+**方式一：IDEA 直接运行**
+1. File → Open → 选择项目目录
+2. 配置 Tomcat Server
+3. 添加 Artifact: `MyCakeMall:war exploded`
+4. 启动 Tomcat
+
+**方式二：命令行构建**
 ```bash
 mvn clean package
-# 将生成的 war 包放入 tomcat/webapps/
-# 也可以直接在 IDE 里配置 Tomcat Server 运行
+# 将生成的 war 包放入 tomcat/webapps/ 目录
+# 启动 tomcat
 ```
 
-**5. 访问系统**
+### 第五步：访问系统
+
 ```
-http://localhost:8080/MyCakeMall/
+前台地址：http://localhost:8080/MyCakeMall/
+后台地址：http://localhost:8080/MyCakeMall/admin/
 ```
 
-**测试账号**
+### 测试账号
 
 | 角色 | 用户名 | 密码 |
-|---|---|---|
+|------|--------|------|
 | 普通用户 | user | 123456 |
 | 管理员 | admin | 123456 |
 
-### 📁 目录结构
+---
 
-结构见上方英文部分（controller / services / dao / pojo / util / filter / listener 分层，web 目录下按功能模块存放 JSP）。
+## 📂 项目目录结构
 
-### 🔒 安全机制
+```
+MyCakeMall/
+├── src/
+│   ├── controller/         # Servlet 控制器（MVC 的 C 层）
+│   ├── services/           # 业务逻辑服务层（MVC 的 S 层）
+│   ├── dao/                # 数据访问对象（DAO 层）
+│   ├── pojo/               # 数据实体对象（DO 层）
+│   ├── util/               # 工具类
+│   ├── filter/             # 过滤器（登录验证、字符编码）
+│   └── listener/           # 监听器
+├── web/
+│   ├── WEB-INF/web.xml     # Web 部署描述符
+│   ├── css/                # 样式文件
+│   ├── js/                 # JavaScript 文件
+│   ├── images/             # 图片资源
+│   └── *.jsp               # JSP 页面文件
+│       ├── home/           # 首页
+│       ├── goods/          # 商品页
+│       ├── cart/           # 购物车
+│       ├── order/          # 订单页
+│       ├── user/           # 用户中心
+│       └── admin/          # 管理后台
+├── lib/                    # 第三方 JAR 包
+├── pom.xml                 # Maven 构建配置
+├── ARCHITECTURE.md         # 详细架构文档
+└── README.md              # 本文件
+```
 
-- 密码加密（MD5 + Salt）
-- SQL 注入防护（PreparedStatement 参数化查询）
-- XSS 防护（输入校验 + 输出编码）
-- 登录验证 Filter
-- 表单提交 CSRF Token
-- 敏感配置排除在版本控制之外（`.gitignore`）
+---
 
-### 🗺 开发路线图
+## 🔒 安全机制
+
+| 安全措施 | 实现方式 |
+|---------|---------|
+| 密码加密 | MD5 + Salt 散列存储 |
+| SQL注入防护 | 全局使用 PreparedStatement 参数化查询 |
+| XSS防护 | 输入过滤 + 输出编码 |
+| 登录验证 | Filter 过滤器拦截未登录请求 |
+| 敏感信息保护 | .gitignore 排除配置文件 |
+
+---
+
+## 🗺 开发路线图
 
 - [x] 核心电商功能（商品/购物车/订单）
-- [x] 完整后台管理
-- [x] 优惠券系统
-- [x] 数据库安全加固
-- [ ] Redis 缓存
-- [ ] 支付宝沙箱支付
+- [x] 完整后台管理系统
+- [x] 优惠券促销系统
+- [x] 数据库安全优化
+- [ ] Redis 缓存集成
+- [ ] 支付宝沙箱支付接入
 - [ ] REST API 改造（Spring Boot）
 - [ ] 前后端分离（Vue.js）
 
-### 📊 分支说明
+---
+
+## 📊 分支说明
 
 ```
-main  ← 稳定版，clone 后可直接运行
+main  ← 稳定版分支，clone 此分支可直接运行
 dev   ← 开发分支，新功能和实验性代码
 ```
 
-### 关于
+---
 
-这是我学 JavaWeb 时写的一个练习项目，想把 Servlet + JSP + MySQL 这套流程走一遍，顺便把分层架构理清楚。
+## 👨‍💻 关于作者
 
-代码谈不上精致，欢迎指出问题，也欢迎 fork 去改成自己的版本。
+这是我在学 JavaWeb 时写的一个练习项目，用来把 Servlet + JSP + MySQL 这一套流程走一遍，顺便练练分层架构。
 
-### License
+代码写得不算精致，欢迎指出问题，也欢迎 fork 去改成自己的版本。
 
-MIT，详见 [LICENSE](LICENSE)。
+---
+
+## 📝 更新日志
+
+### v2.0（2025）
+- 移除硬编码数据库密码，改用环境变量配置
+- 新增 DbConfig 统一配置管理
+- 补充架构文档
+- 优化 .gitignore 规则
+
+### v1.0
+- 实现基本的电商业务流程（前台 + 后台）
+- 优惠券与数据统计模块
 
 ---
 
 <div align="center">
 
-⭐ Star it if you find it useful / 觉得有用的话欢迎点个 Star ⭐
+觉得有用的话，欢迎点个 Star ⭐
 
 </div>
