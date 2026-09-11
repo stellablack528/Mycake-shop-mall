@@ -1,4 +1,4 @@
-# 🍰 MyCakeMall 甜心蛋糕商城
+# 🍰 MyCakeMall 甜心蛋糕商城（web大作业）
 
 <p align="center">
   <strong>基于 Java Servlet + JSP + MySQL 的蛋糕电商平台</strong>
